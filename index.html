@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('liyaqat:theme');
+        if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+        document.documentElement.dataset.theme = savedTheme === 'dark' ? 'dark' : 'light';
+      } catch {
+        document.documentElement.dataset.theme = 'light';
+      }
+    </script>
+    <meta name="theme-color" content="#f7f6f1" />
+    <meta name="description" content="LIYAQAT — independent digital designer and creative developer building identities, interfaces, motion, and experiences with feeling." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="LIYAQAT" />
+    <meta property="og:title" content="LIYAQAT® — Digital, with feeling." />
+    <meta property="og:description" content="Independent digital designer and creative developer building identities, interfaces, motion, and experiences with feeling." />
+    <meta name="twitter:card" content="summary" />
+    <title>LIYAQAT® — Digital, with feeling.</title>
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
