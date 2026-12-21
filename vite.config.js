@@ -2,13 +2,11 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-// GitHub Pages hosts this project under a repository subpath; Vercel serves it
-// from the domain root. Vercel sets VERCEL=1 during its builds.
-const base = process.env.VERCEL ? '/' : '/portfolio-of-l/';
-
+// This repository is the account's GitHub Pages user site, so it is served
+// from the domain root rather than from a repository subpath.
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  base,
+  base: '/',
   build: {
     rollupOptions: {
       output: {
