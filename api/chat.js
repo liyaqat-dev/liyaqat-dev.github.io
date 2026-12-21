@@ -76,7 +76,7 @@ export default async function handler(req, res) {
     .map((value) => value.trim())
     .filter(Boolean);
   const allowedOrigins = new Set([
-    'https://officeajmeerkhajacomplex-svg.github.io',
+    'https://liyaqat-dev.github.io',
     ...configuredOrigins,
   ]);
   const origin = req.headers.origin;
@@ -99,7 +99,7 @@ export default async function handler(req, res) {
     return sendJson(res, 405, { ok: false, code: 'method_not_allowed', error: 'Use POST to send a chat message.' });
   }
 
-  const apiKey = process.env.OPENROUTER_API_KEY;
+  const apiKey = process.env.OPENROUTER_API_KEY || process.env.PORTFOLIO_AI_KEY;
   if (!apiKey) {
     return sendJson(res, 503, { ok: false, code: 'not_configured', error: 'The OpenRouter API key has not been configured on the server.' });
   }
@@ -121,7 +121,7 @@ export default async function handler(req, res) {
       headers: {
         Authorization: 'Bearer ' + apiKey,
         'Content-Type': 'application/json',
-        'HTTP-Referer': 'https://officeajmeerkhajacomplex-svg.github.io',
+        'HTTP-Referer': 'https://liyaqat-dev.github.io',
         'X-Title': 'LIYAQAT Portfolio Assistant',
       },
       body: JSON.stringify({

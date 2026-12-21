@@ -4,7 +4,7 @@ import './PortfolioAIWidget.css';
 
 const MAX_MESSAGE_CHARS = 1000;
 const MAX_HISTORY = 12;
-const ENDPOINT = import.meta.env.VITE_LIYAQAT_AI_ENDPOINT || '';
+const ENDPOINT = import.meta.env.VITE_LIYAQAT_AI_ENDPOINT || 'https://liyaqat-dev-github-io.vercel.app/api/chat';
 
 const welcomeMessage = {
   id: 'welcome',
